@@ -61,19 +61,21 @@
   <!-- ── JOURNAL SCREEN ────────────────────────── -->
   <div id="journal-screen" class="screen hidden">
 
-    <header id="journal-header">
-      <p class="journal-label">ARCHIVE PERSONNELLE — NOCTIS LEVAAR</p>
-    </header>
-
-    <div id="journal-loading">
-      <span class="blink">▌</span> Connexion à l'archive…
+    <!-- Panel liste -->
+    <div id="journal-list-panel">
+      <span class="journal-sys-label">NL-17 // ARCHIVE PERSONNELLE</span>
+      <div id="journal-loading"><span class="blink">▌</span> Connexion à l'archive…</div>
+      <div id="journal-error" class="hidden">Impossible de contacter l'archive.</div>
+      <ul id="journal-list"></ul>
     </div>
 
-    <div id="journal-error" class="hidden">
-      Impossible de contacter l'archive. Vérifiez la connexion.
+    <!-- Panel détail -->
+    <div id="journal-detail-panel" class="hidden">
+      <button id="journal-back-btn">← ARCHIVE</button>
+      <div id="detail-date"></div>
+      <div id="detail-title"></div>
+      <div id="detail-content"></div>
     </div>
-
-    <div id="journal-entries"></div>
 
   </div>
 

@@ -46,7 +46,6 @@ function authenticate() {
     setTimeout(() => {
       mainScr.classList.add('hidden')
       successScr.classList.remove('hidden')
-      // Courte pause "ACCESS GRANTED" puis chargement du journal
       setTimeout(() => {
         successScr.classList.add('hidden')
         journalScr.classList.remove('hidden')
@@ -68,15 +67,17 @@ authBtn.addEventListener('click', authenticate)
 input.addEventListener('keydown', e => { if (e.key === 'Enter') authenticate() })
 input.addEventListener('input', () => { statusMsg.textContent = '' })
 
-// ── Journal ────────────────────────────────────────────────────────────────
+// ── Journal — données ──────────────────────────────────────────────────────
+let journalData = []
+
 async function loadJournal() {
   const loadingEl = document.getElementById('journal-loading')
   const errorEl   = document.getElementById('journal-error')
-  const entriesEl = document.getElementById('journal-entries')
+  const listEl    = document.getElementById('journal-list')
 
   try {
     const res = await fetch(
-      `${SUPA_URL}/rest/v1/journal_entries?select=*&order=date.desc`,
+      `${SUPA_URL}/rest/v1/journal_entries?select=id,date,title,content&order=date.desc`,
       {
         headers: {
           'apikey':        SUPA_KEY,
@@ -87,29 +88,32 @@ async function loadJournal() {
 
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
 
-    const entries = await res.json()
+    journalData = await res.json()
     loadingEl.classList.add('hidden')
 
-    if (!entries.length) {
-      entriesEl.innerHTML = '<p class="journal-empty">Aucune entrée archivée.</p>'
+    if (!journalData.length) {
+      listEl.innerHTML = '<li class="journal-empty">Aucune entrée archivée.</li>'
       return
     }
 
-    entries.forEach((entry, i) => {
-      const div = document.createElement('div')
-      div.className = 'journal-entry'
-      div.style.animationDelay = `${i * 0.08}s`
-
+    journalData.forEach((entry, i) => {
+      const li      = document.createElement('li')
+      li.className  = 'journal-list-item'
+      const index   = String(i + 1).padStart(3, '0')
       const dateStr = formatDate(entry.date)
+      const titleStr = entry.title ? escHtml(entry.title) : '<em>sans titre</em>'
 
-      div.innerHTML = `
-        <div class="entry-meta">
-          <span class="entry-date">${dateStr}</span>
-          ${entry.title ? `<span class="entry-title">${escHtml(entry.title)}</span>` : ''}
+      li.innerHTML = `
+        <span class="list-index">${index}</span>
+        <div class="list-info">
+          <span class="list-date">${dateStr}</span>
+          <span class="list-title">${titleStr}</span>
         </div>
-        <div class="entry-content">${escHtml(entry.content).replace(/\n/g, '<br>')}</div>
+        <span class="list-arrow">›</span>
       `
-      entriesEl.appendChild(div)
+
+      li.addEventListener('click', () => showDetail(entry))
+      listEl.appendChild(li)
     })
 
   } catch (err) {
@@ -119,9 +123,56 @@ async function loadJournal() {
   }
 }
 
+// ── Journal — navigation ───────────────────────────────────────────────────
+function showDetail(entry) {
+  const listPanel   = document.getElementById('journal-list-panel')
+  const detailPanel = document.getElementById('journal-detail-panel')
+
+  document.getElementById('detail-date').textContent = formatDate(entry.date)
+
+  const titleEl = document.getElementById('detail-title')
+  if (entry.title) {
+    titleEl.textContent = entry.title
+    titleEl.style.display = ''
+  } else {
+    titleEl.style.display = 'none'
+  }
+
+  document.getElementById('detail-content').innerHTML =
+    escHtml(entry.content).replace(/\n/g, '<br>')
+
+  listPanel.classList.add('panel-exit-left')
+
+  setTimeout(() => {
+    listPanel.classList.add('hidden')
+    listPanel.classList.remove('panel-exit-left')
+    detailPanel.classList.remove('hidden')
+    detailPanel.classList.add('panel-enter-right')
+    setTimeout(() => detailPanel.classList.remove('panel-enter-right'), 300)
+    window.scrollTo(0, 0)
+  }, 240)
+}
+
+function showList() {
+  const listPanel   = document.getElementById('journal-list-panel')
+  const detailPanel = document.getElementById('journal-detail-panel')
+
+  detailPanel.classList.add('panel-exit-right')
+
+  setTimeout(() => {
+    detailPanel.classList.add('hidden')
+    detailPanel.classList.remove('panel-exit-right')
+    listPanel.classList.remove('hidden')
+    listPanel.classList.add('panel-enter-left')
+    setTimeout(() => listPanel.classList.remove('panel-enter-left'), 300)
+    window.scrollTo(0, 0)
+  }, 240)
+}
+
+document.getElementById('journal-back-btn').addEventListener('click', showList)
+
 // ── Helpers ────────────────────────────────────────────────────────────────
 function formatDate(isoDate) {
-  // isoDate : "2026-06-14"  →  "14/06/2026"
   const [y, m, d] = isoDate.split('-')
   return `${d}/${m}/${y}`
 }
