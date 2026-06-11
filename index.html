@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://iiwsyszfsavknxsiqztm.supabase.co;" />
+  <title>NOCTIS LEVAAR — NL-17</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ── MAIN SCREEN ───────────────────────────── -->
+  <div id="main-screen" class="screen">
+
+    <!-- Clock -->
+    <div id="clock-wrap">
+      <span id="clock-hh">--</span>
+      <span class="clock-sep">:</span>
+      <span id="clock-mm">--</span>
+      <span class="clock-sep">:</span>
+      <span id="clock-ss">--</span>
+    </div>
+
+    <!-- Hints -->
+    <div id="hints-wrap">
+      <p>Une variable isolée est insignifiante. Deux constantes suffisent à lui donner un sens.
+         Lorsqu'elles sont réunies, elles ne s'additionnent pas&nbsp;: elles se renforcent mutuellement.</p>
+      <p>La seule variable qui mérite d'être observée est celle qui évolue sans interruption.</p>
+      <p>Les constantes ne sont jamais créées. Elles sont découvertes.
+         Les observations précédentes contiennent déjà tout ce qui est nécessaire à leur identification.</p>
+      <p>Les systèmes complexes semblent différents à première vue. Pourtant, tous convergent vers
+         la même structure fondamentale. Les états de la matière, les étapes d'une vie, les phases
+         d'une observation. Tous suivent le même schéma. Ceux qui comprennent ce schéma comprennent
+         l'ordre qui se cache derrière le chaos.</p>
+    </div>
+
+    <!-- Input -->
+    <div id="input-wrap">
+      <input
+        id="code-input"
+        type="text"
+        placeholder="Enter access code..."
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="6"
+      />
+      <button id="auth-btn">Authenticate</button>
+      <div id="status-msg"></div>
+    </div>
+
+  </div>
+
+  <!-- ── SUCCESS SCREEN ────────────────────────── -->
+  <div id="success-screen" class="screen hidden">
+    <p class="granted-badge">✓ Authentification réussie</p>
+    <h2>ACCESS GRANTED</h2>
+    <p class="sub">Récupération de l'archive en cours…</p>
+  </div>
+
+  <!-- ── JOURNAL SCREEN ────────────────────────── -->
+  <div id="journal-screen" class="screen hidden">
+
+    <header id="journal-header">
+      <p class="journal-label">ARCHIVE PERSONNELLE — NOCTIS LEVAAR</p>
+    </header>
+
+    <div id="journal-loading">
+      <span class="blink">▌</span> Connexion à l'archive…
+    </div>
+
+    <div id="journal-error" class="hidden">
+      Impossible de contacter l'archive. Vérifiez la connexion.
+    </div>
+
+    <div id="journal-entries"></div>
+
+  </div>
+
+</div>
+<script src="config.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

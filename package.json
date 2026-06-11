@@ -1,0 +1,36 @@
+{
+  "name": "noctis-levaar",
+  "version": "1.0.0",
+  "description": "Noctis Levaar — Terminal d'observation NL-17",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.noctis.levaar",
+    "productName": "Noctis Levaar",
+    "copyright": "ARG — Roleplay project",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "files": [
+      "**/*",
+      "!node_modules/**",
+      "node_modules/electron/**"
+    ]
+  }
+}
