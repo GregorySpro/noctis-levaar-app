@@ -19,8 +19,8 @@ html, body {
   height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 13px;
+  font-family: 'Consolas', 'Cascadia Code', 'Lucida Console', monospace;
+  font-size: 14px;
   line-height: 1.6;
   overflow: hidden;
 }
